@@ -1,0 +1,31 @@
+# SimpleTask (Flutter) — Working Doc
+_Last updated: 2026-12-02_
+
+## What this is
+SOFE 4640U Lab 5: the SimpleTask app rebuilt in Flutter. Home lists tasks (kept in state only),
+New Task adds one, long-press deletes after an AlertDialog. Custom indigo/amber theme.
+
+## Stack & commands
+- Flutter (Dart 3), Material 3, no packages beyond the SDK
+- `flutter analyze` · `flutter test` · `flutter run`
+- Code arrives as patches: `git apply <path>/NNNN-*.patch`, then commit from your own account
+
+## File map
+- `lib/main.dart` — entry point, `SimpleTaskApp`
+- `lib/theme/app_theme.dart` — colours, gradient, pill button style
+- `lib/screens/home_screen.dart` — Home: app bar, task list / empty state, FAB
+- `test/widget_test.dart` — widget tests
+
+## Current status
+- ✅ Done: Base project + custom theme
+- ⏭️ Next: Task model, coloured task tiles, "No tasks here." empty state with asset image
+
+## Decisions
+- 2026-12-02: Tasks in a `List<Task>` in `_HomeScreenState` — lab says no database
+- 2026-12-02: Extra styling = gradient background + pill-shaped amber buttons
+
+## Known issues / gotchas
+- Flutter isn't installed in Claude's workspace; run `flutter analyze` + `flutter test` locally after each patch.
+
+## Session log (last 5 only)
+- 2026-12-02: Base project + theme.
