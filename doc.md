@@ -13,12 +13,17 @@ New Task adds one, long-press deletes after an AlertDialog. Custom indigo/amber 
 ## File map
 - `lib/main.dart` — entry point, `SimpleTaskApp`
 - `lib/theme/app_theme.dart` — colours, gradient, pill button style
+- `lib/models/task.dart` — `Task` + the 5 task colours
+- `lib/widgets/task_tile.dart` — coloured card: title, deadline, description
+- `lib/widgets/empty_state.dart` — asset image + "No tasks here."
+- `lib/utils/date_format.dart` — "Dec 9, 2026" formatting
+- `assets/images/empty_tasks.png` — empty-state image (declared in pubspec.yaml)
 - `lib/screens/home_screen.dart` — Home: app bar, task list / empty state, FAB
 - `test/widget_test.dart` — widget tests
 
 ## Current status
-- ✅ Done: Base project + custom theme
-- ⏭️ Next: Task model, coloured task tiles, "No tasks here." empty state with asset image
+- ✅ Done: Base project + custom theme; task model, coloured tiles, empty state
+- ⏭️ Next: New Task screen + FAB navigation + empty-title validation
 
 ## Decisions
 - 2026-12-02: Tasks in a `List<Task>` in `_HomeScreenState` — lab says no database
@@ -29,3 +34,4 @@ New Task adds one, long-press deletes after an AlertDialog. Custom indigo/amber 
 
 ## Session log (last 5 only)
 - 2026-12-02: Base project + theme.
+- 2026-12-02: Task list + empty state.
