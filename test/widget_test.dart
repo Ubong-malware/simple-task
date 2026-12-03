@@ -23,7 +23,7 @@ void main() {
     expect(find.text('New Task'), findsWidgets); // still on the New Task screen
   });
 
-  testWidgets('Adding a task shows it on Home', (tester) async {
+  testWidgets('Adding a task shows it on Home; long-press then Delete removes it', (tester) async {
     await tester.pumpWidget(const SimpleTaskApp());
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -35,5 +35,13 @@ void main() {
 
     expect(find.text('Finish Lab 5'), findsOneWidget);
     expect(find.text('No tasks here.'), findsNothing);
+
+    await tester.longPress(find.text('Finish Lab 5'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete task?'), findsOneWidget);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('No tasks here.'), findsOneWidget);
   });
 }

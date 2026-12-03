@@ -32,6 +32,34 @@ class _HomeScreenState extends State<HomeScreen> {
       ..showSnackBar(SnackBar(content: Text('Added "${task.title}"')));
   }
 
+  /// Asks for confirmation with an AlertDialog, then removes the task.
+  Future<void> _confirmDelete(Task task) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.delete_outline, color: AppTheme.error),
+        title: const Text('Delete task?'),
+        content: Text('"${task.title}" will be removed from your list.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: AppTheme.error),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _tasks.remove(task));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Deleted "${task.title}"')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,7 +73,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: _tasks.length,
                 itemBuilder: (context, index) {
                   final task = _tasks[index];
-                  return TaskTile(key: ObjectKey(task), task: task);
+                  return TaskTile(
+                    key: ObjectKey(task),
+                    task: task,
+                    onLongPress: () => _confirmDelete(task),
+                  );
                 },
               ),
       ),
