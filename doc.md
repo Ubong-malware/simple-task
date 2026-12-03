@@ -19,14 +19,16 @@ New Task adds one, long-press deletes after an AlertDialog. Custom indigo/amber 
 - `lib/utils/date_format.dart` — "Dec 9, 2026" formatting
 - `assets/images/empty_tasks.png` — empty-state image (declared in pubspec.yaml)
 - `lib/screens/home_screen.dart` — Home: app bar, task list / empty state, FAB
+- `lib/screens/new_task_screen.dart` — New Task form: title, description, date picker, colour picker, Done
 - `test/widget_test.dart` — widget tests
 
 ## Current status
-- ✅ Done: Base project + custom theme; task model, coloured tiles, empty state
-- ⏭️ Next: New Task screen + FAB navigation + empty-title validation
+- ✅ Done: Base project + custom theme; task model, coloured tiles, empty state; New Task screen + navigation
+- ⏭️ Next: Long-press delete with AlertDialog confirmation
 
 ## Decisions
 - 2026-12-02: Tasks in a `List<Task>` in `_HomeScreenState` — lab says no database
+- 2026-12-02: New Task returns the `Task` via `Navigator.pop(context, task)`; back arrow pops null
 - 2026-12-02: Extra styling = gradient background + pill-shaped amber buttons
 
 ## Known issues / gotchas
@@ -35,3 +37,4 @@ New Task adds one, long-press deletes after an AlertDialog. Custom indigo/amber 
 ## Session log (last 5 only)
 - 2026-12-02: Base project + theme.
 - 2026-12-02: Task list + empty state.
+- 2026-12-02: New Task screen + navigation.
